@@ -1,0 +1,8 @@
+{
+ "adapter": "r8_qv",
+ "merged_layers": 60,
+ "identical": 53,
+ "n": 53,
+ "seconds_adapter": 26.1,
+ "seconds_merged": 24.7
+}

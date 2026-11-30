@@ -1,6 +1,6 @@
 [project]
 name = "lora-text2sql"
-version = "0.1.0"
+version = "0.2.0"
 description = "LoRA from scratch: fine-tuning a 135M model for text-to-SQL on CPU, scored by executing the SQL"
 requires-python = ">=3.10"
 dependencies = ["torch", "transformers>=4.45"]

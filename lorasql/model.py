@@ -55,3 +55,22 @@ def generate(model, tok, prompts: list[str], max_new: int = 72, batch: int = 8) 
                              stop_strings=["\n\n", "Question:"], tokenizer=tok)
         outs += tok.batch_decode(gen[:, enc.input_ids.shape[1]:], skip_special_tokens=True)
     return outs
+
+
+@torch.inference_mode()
+def sample(model, tok, prompts: list[str], n: int = 8, temperature: float = 0.8, max_new: int = 72, batch: int = 4,
+           seed: int = 0) -> list[list[str]]:
+    """n sampled completions per prompt."""
+    tok.padding_side = "left"
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    torch.manual_seed(seed)
+    outs = []
+    for i in range(0, len(prompts), batch):
+        enc = tok(prompts[i:i + batch], return_tensors="pt", padding=True)
+        gen = model.generate(**enc, max_new_tokens=max_new, do_sample=True, temperature=temperature, top_p=0.95,
+                             num_return_sequences=n, pad_token_id=tok.pad_token_id, stop_strings=["\n\n", "Question:"],
+                             tokenizer=tok)
+        dec = tok.batch_decode(gen[:, enc.input_ids.shape[1]:], skip_special_tokens=True)
+        outs += [dec[j * n:(j + 1) * n] for j in range(len(dec) // n)]
+    return outs

@@ -15,14 +15,34 @@ import torch
 
 from .data import ROOT, build_db, run, same_result
 from .lora import inject, load_lora
-from .model import BASE, chat_prompt, extract_sql, generate, load_split, prompt
+from .model import BASE, chat_prompt, extract_sql, generate, load_split, prompt, sample
 
 SHOTS_IDX = (0, 21, 42)  # three fixed training examples (different templates)
+
+
+def vote(con, greedy: str, candidates: list[str]) -> str:
+    """Execution-guided self-consistency: run every candidate, drop errors and empty results, return a query whose result is the
+    most common one. Falls back to the greedy query when nothing executes. The greedy query counts as one extra vote."""
+    from collections import Counter
+
+    from .data import _norm
+
+    results = {}
+    for q in [greedy, *candidates]:
+        rows, err = run(con, q)
+        if rows:
+            results.setdefault(repr(sorted(map(repr, _norm(rows)))), []).append(q)
+    if not results:
+        return greedy
+    best = Counter({k: len(v) for k, v in results.items()}).most_common(1)[0][0]
+    qs = results[best]
+    return greedy if greedy in qs else qs[0]
 
 
 def load_model(kind: str, what: str):
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
+    kind = kind.replace("+vote", "")
     if kind in ("zero", "few"):
         return AutoModelForCausalLM.from_pretrained(what, dtype=torch.float32).eval(), AutoTokenizer.from_pretrained(what)
     ck = torch.load(ROOT / "adapters" / f"{what}.pt")
@@ -49,6 +69,9 @@ def evaluate(kind: str, what: str, splits=("test_iid", "test_ood")) -> dict:
         t = time.time()
         outs = generate(model, tok, ps)
         sqls = [extract_sql(o) for o in outs]
+        if kind.endswith("+vote"):
+            cands = sample(model, tok, ps)
+            sqls = [vote(con, g, [extract_sql(c) for c in cs]) for g, cs in zip(sqls, cands)]
         ok = [same_result(con, s, r["sql"]) for s, r in zip(sqls, rows)]
         valid = [run(con, s)[0] is not None for s in sqls]
         per_t = {}

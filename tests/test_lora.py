@@ -62,3 +62,13 @@ def test_dataset_and_exec_match():
 def test_extract_sql():
     assert extract_sql(" SELECT a FROM t;\nQuestion: x") == "SELECT a FROM t"
     assert extract_sql("Sure!\n```sql\nSELECT a\nFROM t\n```") == "SELECT a FROM t"
+
+
+def test_vote_prefers_majority_executable_result():
+    from lorasql.evaluate import vote
+    con = build_db()
+    good = "SELECT name FROM departments WHERE city = 'London'"
+    same = "SELECT d.name FROM departments d WHERE d.city = 'London'"
+    assert vote(con, "SELEC broken", [good, same, "SELECT name FROM departments WHERE city = 'Mars'"]) == good
+    assert vote(con, "SELEC broken", ["also broken"]) == "SELEC broken"
+    assert vote(con, same, [good, "SELECT name FROM departments"]) == same  # greedy wins ties with its own result

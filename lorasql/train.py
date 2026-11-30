@@ -94,5 +94,6 @@ if __name__ == "__main__":
     ap.add_argument("--full", action="store_true")
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--lr", type=float, default=None)
+    ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
-    train(a.name, a.r, a.alpha or 2 * a.r, tuple(a.targets), a.full, a.epochs, lr=a.lr)
+    train(a.name, a.r, a.alpha or 2 * a.r, tuple(a.targets), a.full, a.epochs, lr=a.lr, seed=a.seed)
