@@ -1,0 +1,53 @@
+{"template": "count_dept", "question": "What is the headcount of Robotics?", "sql": "SELECT COUNT(*) FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Robotics'"}
+{"template": "names_title", "question": "Give me every employee whose title is intern.", "sql": "SELECT name FROM employees WHERE title = 'intern'"}
+{"template": "avg_salary_title", "question": "On average, how much does a intern earn?", "sql": "SELECT AVG(salary) FROM employees WHERE title = 'intern'"}
+{"template": "max_salary_dept", "question": "How much does the best-paid person in Robotics make?", "sql": "SELECT MAX(salary) FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Robotics'"}
+{"template": "hired_after", "question": "List staff with a hire year later than 2017.", "sql": "SELECT name FROM employees WHERE hire_year > 2017"}
+{"template": "salary_above", "question": "Which staff are paid over 60,000?", "sql": "SELECT name FROM employees WHERE salary > 60000"}
+{"template": "depts_city", "question": "What departments does the Berlin office have?", "sql": "SELECT name FROM departments WHERE city = 'Berlin'"}
+{"template": "projects_status", "question": "Show the names of projects with status done.", "sql": "SELECT name FROM projects WHERE status = 'done'"}
+{"template": "count_per_dept", "question": "For every department, count its employees.", "sql": "SELECT d.name, COUNT(*) FROM employees e JOIN departments d ON e.dept_id = d.id GROUP BY d.name"}
+{"template": "avg_salary_per_title", "question": "For each title, what do people earn on average?", "sql": "SELECT title, AVG(salary) FROM employees GROUP BY title"}
+{"template": "top_n_salary", "question": "List the 4 best-paid staff, highest first.", "sql": "SELECT name FROM employees ORDER BY salary DESC LIMIT 4"}
+{"template": "projects_dept", "question": "What projects is Security running?", "sql": "SELECT p.name FROM projects p JOIN departments d ON p.dept_id = d.id WHERE d.name = 'Security'"}
+{"template": "emp_on_project", "question": "Which staff are on the Pulse project?", "sql": "SELECT e.name FROM employees e JOIN assignments a ON e.id = a.employee_id JOIN projects p ON a.project_id = p.id WHERE p.name = 'Pulse'"}
+{"template": "hours_project", "question": "Sum of assignment hours for Vega?", "sql": "SELECT SUM(a.hours) FROM assignments a JOIN projects p ON a.project_id = p.id WHERE p.name = 'Vega'"}
+{"template": "depts_budget_above", "question": "List departments whose budget exceeds 1,400,000.", "sql": "SELECT name FROM departments WHERE budget > 1400000"}
+{"template": "count_title_dept", "question": "Count Marketing's managers.", "sql": "SELECT COUNT(*) FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Marketing' AND e.title = 'manager'"}
+{"template": "count_dept", "question": "What is the headcount of Marketing?", "sql": "SELECT COUNT(*) FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Marketing'"}
+{"template": "names_title", "question": "Give me every employee whose title is manager.", "sql": "SELECT name FROM employees WHERE title = 'manager'"}
+{"template": "avg_salary_title", "question": "On average, how much does a manager earn?", "sql": "SELECT AVG(salary) FROM employees WHERE title = 'manager'"}
+{"template": "max_salary_dept", "question": "How much does the best-paid person in Marketing make?", "sql": "SELECT MAX(salary) FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Marketing'"}
+{"template": "hired_after", "question": "List staff with a hire year later than 2024.", "sql": "SELECT name FROM employees WHERE hire_year > 2024"}
+{"template": "salary_above", "question": "Which staff are paid over 140,000?", "sql": "SELECT name FROM employees WHERE salary > 140000"}
+{"template": "depts_city", "question": "What departments does the London office have?", "sql": "SELECT name FROM departments WHERE city = 'London'"}
+{"template": "projects_status", "question": "Show the names of projects with status active.", "sql": "SELECT name FROM projects WHERE status = 'active'"}
+{"template": "top_n_salary", "question": "List the 6 best-paid staff, highest first.", "sql": "SELECT name FROM employees ORDER BY salary DESC LIMIT 6"}
+{"template": "emp_on_project", "question": "Which staff are on the Vega project?", "sql": "SELECT e.name FROM employees e JOIN assignments a ON e.id = a.employee_id JOIN projects p ON a.project_id = p.id WHERE p.name = 'Vega'"}
+{"template": "hours_project", "question": "Sum of assignment hours for Kepler?", "sql": "SELECT SUM(a.hours) FROM assignments a JOIN projects p ON a.project_id = p.id WHERE p.name = 'Kepler'"}
+{"template": "depts_budget_above", "question": "List departments whose budget exceeds 400,000.", "sql": "SELECT name FROM departments WHERE budget > 400000"}
+{"template": "count_title_dept", "question": "Count Security's managers.", "sql": "SELECT COUNT(*) FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Security' AND e.title = 'manager'"}
+{"template": "count_dept", "question": "What is the headcount of Security?", "sql": "SELECT COUNT(*) FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Security'"}
+{"template": "max_salary_dept", "question": "How much does the best-paid person in Security make?", "sql": "SELECT MAX(salary) FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Security'"}
+{"template": "hired_after", "question": "List staff with a hire year later than 2019.", "sql": "SELECT name FROM employees WHERE hire_year > 2019"}
+{"template": "salary_above", "question": "Which staff are paid over 100,000?", "sql": "SELECT name FROM employees WHERE salary > 100000"}
+{"template": "projects_status", "question": "Show the names of projects with status planned.", "sql": "SELECT name FROM projects WHERE status = 'planned'"}
+{"template": "top_n_salary", "question": "List the 5 best-paid staff, highest first.", "sql": "SELECT name FROM employees ORDER BY salary DESC LIMIT 5"}
+{"template": "emp_on_project", "question": "Which staff are on the Delta project?", "sql": "SELECT e.name FROM employees e JOIN assignments a ON e.id = a.employee_id JOIN projects p ON a.project_id = p.id WHERE p.name = 'Delta'"}
+{"template": "hours_project", "question": "Sum of assignment hours for Delta?", "sql": "SELECT SUM(a.hours) FROM assignments a JOIN projects p ON a.project_id = p.id WHERE p.name = 'Delta'"}
+{"template": "depts_budget_above", "question": "List departments whose budget exceeds 1,500,000.", "sql": "SELECT name FROM departments WHERE budget > 1500000"}
+{"template": "count_title_dept", "question": "Count Robotics's interns.", "sql": "SELECT COUNT(*) FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Robotics' AND e.title = 'intern'"}
+{"template": "projects_status", "question": "Show the names of projects with status paused.", "sql": "SELECT name FROM projects WHERE status = 'paused'"}
+{"template": "emp_on_project", "question": "Which staff are on the Kepler project?", "sql": "SELECT e.name FROM employees e JOIN assignments a ON e.id = a.employee_id JOIN projects p ON a.project_id = p.id WHERE p.name = 'Kepler'"}
+{"template": "hours_project", "question": "Sum of assignment hours for Pulse?", "sql": "SELECT SUM(a.hours) FROM assignments a JOIN projects p ON a.project_id = p.id WHERE p.name = 'Pulse'"}
+{"template": "depts_budget_above", "question": "List departments whose budget exceeds 1,100,000.", "sql": "SELECT name FROM departments WHERE budget > 1100000"}
+{"template": "count_title_dept", "question": "Count Marketing's interns.", "sql": "SELECT COUNT(*) FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Marketing' AND e.title = 'intern'"}
+{"template": "emp_on_project", "question": "Which staff are on the Raven project?", "sql": "SELECT e.name FROM employees e JOIN assignments a ON e.id = a.employee_id JOIN projects p ON a.project_id = p.id WHERE p.name = 'Raven'"}
+{"template": "hours_project", "question": "Sum of assignment hours for Lumen?", "sql": "SELECT SUM(a.hours) FROM assignments a JOIN projects p ON a.project_id = p.id WHERE p.name = 'Lumen'"}
+{"template": "depts_budget_above", "question": "List departments whose budget exceeds 800,000.", "sql": "SELECT name FROM departments WHERE budget > 800000"}
+{"template": "count_title_dept", "question": "Count Security's interns.", "sql": "SELECT COUNT(*) FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Security' AND e.title = 'intern'"}
+{"template": "emp_on_project", "question": "Which staff are on the Lumen project?", "sql": "SELECT e.name FROM employees e JOIN assignments a ON e.id = a.employee_id JOIN projects p ON a.project_id = p.id WHERE p.name = 'Lumen'"}
+{"template": "hours_project", "question": "Sum of assignment hours for Nimbus?", "sql": "SELECT SUM(a.hours) FROM assignments a JOIN projects p ON a.project_id = p.id WHERE p.name = 'Nimbus'"}
+{"template": "count_title_dept", "question": "Count Robotics's managers.", "sql": "SELECT COUNT(*) FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Robotics' AND e.title = 'manager'"}
+{"template": "emp_on_project", "question": "Which staff are on the Nimbus project?", "sql": "SELECT e.name FROM employees e JOIN assignments a ON e.id = a.employee_id JOIN projects p ON a.project_id = p.id WHERE p.name = 'Nimbus'"}
+{"template": "hours_project", "question": "Sum of assignment hours for Raven?", "sql": "SELECT SUM(a.hours) FROM assignments a JOIN projects p ON a.project_id = p.id WHERE p.name = 'Raven'"}

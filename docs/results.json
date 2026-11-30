@@ -1,0 +1,207 @@
+{
+ "zero:SmolLM2-135M-Instruct": {
+  "label": "zero:SmolLM2-135M-Instruct",
+  "test_iid": {
+   "exec_acc": 0.0,
+   "valid_sql": 0.03773584905660377,
+   "n": 53,
+   "seconds": 51.0,
+   "per_template": {
+    "count_dept": 0.0,
+    "names_title": 0.0,
+    "avg_salary_title": 0.0,
+    "max_salary_dept": 0.0,
+    "hired_after": 0.0,
+    "salary_above": 0.0,
+    "depts_city": 0.0,
+    "projects_status": 0.0,
+    "count_per_dept": 0.0,
+    "avg_salary_per_title": 0.0,
+    "top_n_salary": 0.0,
+    "projects_dept": 0.0,
+    "emp_on_project": 0.0,
+    "hours_project": 0.0,
+    "depts_budget_above": 0.0,
+    "count_title_dept": 0.0
+   }
+  },
+  "test_ood": {
+   "exec_acc": 0.04411764705882353,
+   "valid_sql": 0.3088235294117647,
+   "n": 68,
+   "seconds": 47.3,
+   "per_template": {
+    "avg_salary_city": 0.0,
+    "depts_more_than_n": 0.0,
+    "titles_in_dept_hired_after": 0.0,
+    "projects_city": 0.0,
+    "top_n_dept": 0.0,
+    "count_status_dept": 0.15
+   }
+  }
+ },
+ "few:SmolLM2-135M-Instruct": {
+  "label": "few:SmolLM2-135M-Instruct",
+  "test_iid": {
+   "exec_acc": 0.24528301886792453,
+   "valid_sql": 0.5849056603773585,
+   "n": 53,
+   "seconds": 37.0,
+   "per_template": {
+    "count_dept": 0.3333333333333333,
+    "names_title": 0.0,
+    "avg_salary_title": 0.0,
+    "max_salary_dept": 0.0,
+    "hired_after": 0.0,
+    "salary_above": 1.0,
+    "depts_city": 0.0,
+    "projects_status": 0.75,
+    "count_per_dept": 0.0,
+    "avg_salary_per_title": 0.0,
+    "top_n_salary": 0.0,
+    "projects_dept": 0.0,
+    "emp_on_project": 0.0,
+    "hours_project": 0.8571428571428571,
+    "depts_budget_above": 0.0,
+    "count_title_dept": 0.0
+   }
+  },
+  "test_ood": {
+   "exec_acc": 0.08823529411764706,
+   "valid_sql": 0.5441176470588235,
+   "n": 68,
+   "seconds": 40.1,
+   "per_template": {
+    "avg_salary_city": 0.0,
+    "depts_more_than_n": 0.0,
+    "titles_in_dept_hired_after": 0.0,
+    "projects_city": 0.0,
+    "top_n_dept": 0.0,
+    "count_status_dept": 0.3
+   }
+  }
+ },
+ "zero:SmolLM2-360M-Instruct": {
+  "label": "zero:SmolLM2-360M-Instruct",
+  "test_iid": {
+   "exec_acc": 0.11320754716981132,
+   "valid_sql": 0.5283018867924528,
+   "n": 53,
+   "seconds": 84.8,
+   "per_template": {
+    "count_dept": 0.0,
+    "names_title": 0.0,
+    "avg_salary_title": 0.0,
+    "max_salary_dept": 0.0,
+    "hired_after": 0.0,
+    "salary_above": 0.0,
+    "depts_city": 0.0,
+    "projects_status": 0.75,
+    "count_per_dept": 0.0,
+    "avg_salary_per_title": 0.0,
+    "top_n_salary": 0.0,
+    "projects_dept": 0.0,
+    "emp_on_project": 0.0,
+    "hours_project": 0.0,
+    "depts_budget_above": 0.0,
+    "count_title_dept": 0.5
+   }
+  },
+  "test_ood": {
+   "exec_acc": 0.1323529411764706,
+   "valid_sql": 0.47058823529411764,
+   "n": 68,
+   "seconds": 123.1,
+   "per_template": {
+    "avg_salary_city": 0.0,
+    "depts_more_than_n": 0.0,
+    "titles_in_dept_hired_after": 0.0,
+    "projects_city": 0.5,
+    "top_n_dept": 0.0,
+    "count_status_dept": 0.35
+   }
+  }
+ },
+ "few:SmolLM2-360M-Instruct": {
+  "label": "few:SmolLM2-360M-Instruct",
+  "test_iid": {
+   "exec_acc": 0.24528301886792453,
+   "valid_sql": 0.7358490566037735,
+   "n": 53,
+   "seconds": 79.9,
+   "per_template": {
+    "count_dept": 0.0,
+    "names_title": 0.0,
+    "avg_salary_title": 0.0,
+    "max_salary_dept": 0.0,
+    "hired_after": 1.0,
+    "salary_above": 1.0,
+    "depts_city": 0.0,
+    "projects_status": 0.5,
+    "count_per_dept": 0.0,
+    "avg_salary_per_title": 0.0,
+    "top_n_salary": 0.0,
+    "projects_dept": 0.0,
+    "emp_on_project": 0.0,
+    "hours_project": 0.14285714285714285,
+    "depts_budget_above": 0.8,
+    "count_title_dept": 0.0
+   }
+  },
+  "test_ood": {
+   "exec_acc": 0.07352941176470588,
+   "valid_sql": 0.6764705882352942,
+   "n": 68,
+   "seconds": 112.7,
+   "per_template": {
+    "avg_salary_city": 0.0,
+    "depts_more_than_n": 0.0,
+    "titles_in_dept_hired_after": 0.0,
+    "projects_city": 0.0,
+    "top_n_dept": 0.0,
+    "count_status_dept": 0.25
+   }
+  }
+ },
+ "lora:r8_qv": {
+  "label": "lora:r8_qv",
+  "test_iid": {
+   "exec_acc": 0.5849056603773585,
+   "valid_sql": 0.8867924528301887,
+   "n": 53,
+   "seconds": 26.1,
+   "per_template": {
+    "count_dept": 1.0,
+    "names_title": 1.0,
+    "avg_salary_title": 0.0,
+    "max_salary_dept": 0.3333333333333333,
+    "hired_after": 1.0,
+    "salary_above": 1.0,
+    "depts_city": 1.0,
+    "projects_status": 0.75,
+    "count_per_dept": 0.0,
+    "avg_salary_per_title": 0.0,
+    "top_n_salary": 0.0,
+    "projects_dept": 0.0,
+    "emp_on_project": 0.0,
+    "hours_project": 0.8571428571428571,
+    "depts_budget_above": 1.0,
+    "count_title_dept": 0.5
+   }
+  },
+  "test_ood": {
+   "exec_acc": 0.17647058823529413,
+   "valid_sql": 0.7941176470588235,
+   "n": 68,
+   "seconds": 35.0,
+   "per_template": {
+    "avg_salary_city": 0.0,
+    "depts_more_than_n": 0.0,
+    "titles_in_dept_hired_after": 0.0,
+    "projects_city": 0.0,
+    "top_n_dept": 0.0,
+    "count_status_dept": 0.6
+   }
+  }
+ }
+}
