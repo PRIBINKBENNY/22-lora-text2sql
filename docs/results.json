@@ -490,5 +490,46 @@
     "count_status_dept": 0.0
    }
   }
+ },
+ "lora+vote:r8_qv": {
+  "label": "lora+vote:r8_qv",
+  "test_iid": {
+   "exec_acc": 0.6792452830188679,
+   "valid_sql": 0.9811320754716981,
+   "n": 53,
+   "seconds": 191.7,
+   "per_template": {
+    "count_dept": 0.6666666666666666,
+    "names_title": 1.0,
+    "avg_salary_title": 0.0,
+    "max_salary_dept": 0.3333333333333333,
+    "hired_after": 1.0,
+    "salary_above": 1.0,
+    "depts_city": 1.0,
+    "projects_status": 1.0,
+    "count_per_dept": 0.0,
+    "avg_salary_per_title": 0.0,
+    "top_n_salary": 0.3333333333333333,
+    "projects_dept": 0.0,
+    "emp_on_project": 0.5714285714285714,
+    "hours_project": 1.0,
+    "depts_budget_above": 1.0,
+    "count_title_dept": 0.3333333333333333
+   }
+  },
+  "test_ood": {
+   "exec_acc": 0.17647058823529413,
+   "valid_sql": 0.9264705882352942,
+   "n": 68,
+   "seconds": 245.2,
+   "per_template": {
+    "avg_salary_city": 0.0,
+    "depts_more_than_n": 0.16666666666666666,
+    "titles_in_dept_hired_after": 0.0,
+    "projects_city": 0.0,
+    "top_n_dept": 0.0,
+    "count_status_dept": 0.55
+   }
+  }
  }
 }

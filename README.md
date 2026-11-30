@@ -5,7 +5,7 @@ in 6 minutes. Every prediction is graded by running it against a real SQLite dat
 
 ![results](docs/results.png)
 
-**Status: v0.2, what to adapt: rank, layers, or everything?**
+**Status: v0.3, execution-guided self-consistency, and checking my own claims.**
 
 ## The task
 
@@ -87,8 +87,8 @@ different seeds (the error bars in the figure above show min–max).
   new, consistently across 3 seeds (17.6–19.1%). Too little capacity (r=2) underfits everything.
 * **Where LoRA goes matters as much as its rank.** At the same r=8, adapting all seven projections (5× the parameters) is no better on
   IID and collapses on OOD (1.5%). The MLP adapters let it memorise templates.
-* **r=64 on everything has the best IID (66%)** but gives back half the OOD accuracy. If your traffic only ever looks like your training
-  set, that's the one to ship; if users ask new kinds of questions, it isn't.
+* **r=64 on everything has the highest IID score (66%)** but gives back half the OOD accuracy. *(v0.3 correction: that 7.5-point IID
+  lead over r=8 is not statistically significant, see below.)*
 * **Seeds matter:** the same r=8 q/v config ranges 54.7–60.4% IID, and full fine-tuning 52.8–62.3%. Single-run differences of a few
   points on 53 test questions are noise.
 * What collapse looks like: asked *"Which interns in Robotics were hired after 2017?"*, the all-projection adapter answers
@@ -105,4 +105,40 @@ python -m lorasql.train --name r64_all --r 64 --targets q_proj k_proj v_proj o_p
 python -m lorasql.train --name full --full
 python -m lorasql.train --name r8_qv_s1 --r 8 --targets q_proj v_proj --seed 1
 python -m lorasql.merge_check r8_qv
+```
+
+## v0.3: let the database vote
+
+Inference-time trick, no retraining ([`evaluate.py`](lorasql/evaluate.py) `vote`): sample 8 extra SQL candidates (temperature 0.8,
+top-p 0.95) besides the greedy one, **execute all of them**, drop the ones that error or return nothing, and return a query whose
+*result* is the most common. The greedy query counts as one vote and wins ties.
+
+| r=8 q/v adapter | seen templates (IID) | held-out shapes (OOD) | valid SQL (IID / OOD) | eval time |
+|---|---|---|---|---|
+| greedy | 58.5% | 17.6% | 88.7% / 79.4% | 1× |
+| greedy + 8 samples, execution vote | **67.9%** | 17.6% | **98.1% / 92.6%** | ~7× |
+
+* **Voting nearly eliminates broken SQL.** Nearly every question now gets a query that runs (98% IID, 93% OOD), because a sample that
+  errors or returns nothing simply loses the vote.
+* **The accuracy gain is not proven.** +9.4 points IID comes from 8 questions fixed and 3 broken; exact McNemar p = 0.23 on 53
+  questions. That's the honest summary of a single eval of this size, using the toolkit from
+  [26-eval-stats](https://github.com/PRIBINKBENNY/26-eval-stats).
+* **Held-out shapes don't move (17.6% → 17.6%; 1 fixed, 1 broken).** Sampling more from a model that never learned `HAVING` mostly gives
+  more *runnable* wrong queries: they execute, so the vote can't reject them. Self-consistency filters errors, it doesn't add knowledge.
+
+**Re-checking the claims above** with paired tests (from 26-eval-stats): LoRA ≫ prompting (+34 pts, p < 0.001), r8-qv > full
+fine-tuning on held-out shapes (12 fixed / 0 broken, p < 0.001) and r8-qv > r8-all on held-out shapes (p = 0.001) all hold.
+**"r=64 is best on IID" does not** (p = 0.45), and "r8-qv beats r64-all on held-out shapes" is borderline (p = 0.125). With 9 setups
+compared on 53 questions, the top score is flattered by ~8 points by selection alone.
+
+## Iterations
+
+| version | change | headline |
+|---|---|---|
+| v0.1 | SQLite DB + split design, LoRA from scratch, prompting baselines | 6-min LoRA: 58.5% vs 24.5% for 3-shot prompting |
+| v0.2 | rank / layers / full FT ablation, 3 seeds, merge check | more capacity → more memorisation; full FT: 0% on held-out shapes (2 seeds) |
+| v0.3 | execution-guided self-consistency; claims re-tested | 98% valid SQL; +9 pts IID but not significant; held-out shapes unchanged |
+
+```bash
+python -m lorasql.evaluate lora+vote:r8_qv     # ~10 min on CPU
 ```
